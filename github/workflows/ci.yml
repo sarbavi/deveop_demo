@@ -1,0 +1,22 @@
+name: HTML Website CI
+on:
+  push:
+    branches: 
+        - main
+  pull_request:
+    branches: 
+        - main
+
+jobs:
+    check-html:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v3
+
+            - name: check HTML files
+              run: |
+                test -f index.html
+                echo "HTML files exist"
+            - name: Display successful message
+              run: echo "CI work flow completed successfully."
